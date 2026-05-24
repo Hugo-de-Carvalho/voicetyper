@@ -1,119 +1,120 @@
-# VoiceTyper — Teclado por Voz Offline para Windows
+# VoiceTyper — Offline Voice Typing for Windows
 
-Digitador por voz global offline para **Windows 10/11**. Fale no microfone e o texto aparece onde o cursor estiver — WhatsApp Web, navegadores, editores, formularios, qualquer campo de texto.
+A global offline voice-to-text desktop application for **Windows 10/11**. Speak into your microphone and the transcribed text appears wherever your cursor is — WhatsApp Web, browsers, text editors, forms, terminals, any text field.
 
-Usa o modelo [Faster Whisper](https://github.com/SYSTRAN/faster-whisper) rodando **100% local** na sua maquina. Nenhum audio sai do seu computador.
-
----
-
-## Recursos
-
-- **100% Offline** — Privacidade total, sem envio de dados para servidores
-- **Aceleracao GPU (CUDA)** — Transcricao instantanea com placas NVIDIA (detecta automaticamente)
-- **Fallback CPU** — Funciona sem GPU (mais lento, modelo `small` recomendado)
-- **Painel de Controle Visual** — Dashboard moderno com botao de microfone, VU meter em tempo real e historico
-- **Dois modos de gravacao:**
-  - **Toggle** (`Ctrl+Alt+Shift`): pressione para iniciar, pressione de novo para parar
-  - **Push-to-Talk** (`Ctrl+Alt+Space`): segure para gravar, solte para transcrever
-- **Deteccao automatica de silencio** — Para a gravacao quando voce para de falar
-- **Bandeja do sistema** — Roda minimizado com icone na system tray
-- **Onboarding guiado** — Assistente de configuracao no primeiro uso (teste de mic + download do modelo)
-- **Configuracoes visuais** — Idioma, modelo, atalhos, sensibilidade, startup com Windows
-- **Suporte a consoles** — Detecta CMD/PowerShell e digita caractere por caractere automaticamente
+Powered by [Faster Whisper](https://github.com/SYSTRAN/faster-whisper) running **100% locally** on your machine. No audio ever leaves your computer.
 
 ---
 
-## Requisitos
+## Features
 
-- Windows 10 ou 11
-- Python 3.11+ (testado com Python 3.14)
-- Microfone
-- **(Recomendado)** GPU NVIDIA com CUDA para modelos `medium` e `large-v3`
+- **100% Offline** — Complete privacy, no data sent to external servers
+- **CUDA GPU Acceleration** — Near-instant transcription on NVIDIA GPUs (auto-detected)
+- **CPU Fallback** — Works without a GPU (slower, `small` model recommended)
+- **Visual Control Panel** — Modern dark-themed dashboard with interactive mic button, real-time VU meter, and transcription history
+- **Two Recording Modes:**
+  - **Toggle** (`Ctrl+Alt+Shift`): press to start, press again to stop
+  - **Push-to-Talk** (`Ctrl+Alt+Space`): hold to record, release to transcribe
+- **Automatic Silence Detection** — Stops recording when you stop speaking
+- **System Tray Integration** — Runs minimized with a dynamic status icon
+- **Guided Onboarding** — First-run setup wizard with mic test and model download
+- **Visual Settings Panel** — Language, model, hotkeys, silence sensitivity, Windows startup
+- **Console Support** — Detects CMD/PowerShell and types character-by-character automatically
 
 ---
 
-## Instalacao
+## Requirements
+
+- Windows 10 or 11
+- Python 3.11+ (tested with Python 3.14)
+- Microphone
+- **(Recommended)** NVIDIA GPU with CUDA for `medium` and `large-v3` models
+
+---
+
+## Installation
 
 ```bash
-# 1. Clone o repositorio
-git clone https://github.com/SEU_USUARIO/voicetyper.git
+# 1. Clone the repository
+git clone https://github.com/Hugo-de-Carvalho/voicetyper.git
 cd voicetyper
 
-# 2. Crie o ambiente virtual
+# 2. Create a virtual environment
 python -m venv venv
 
-# 3. Ative o ambiente
+# 3. Activate it
 venv\Scripts\activate
 
-# 4. Instale as dependencias
+# 4. Install dependencies
 pip install -r requirements.txt
 
-# 5. Execute
+# 5. Run
 pythonw main.py
 ```
 
-No primeiro uso, o assistente de configuracao vai:
-1. Testar seu microfone
-2. Baixar o modelo Whisper (`small`, ~460MB, apenas uma vez)
-3. Mostrar os atalhos de teclado
+On first launch, the setup wizard will:
+1. Test your microphone
+2. Download the Whisper model (`small`, ~460MB, one-time only)
+3. Show you the keyboard shortcuts
 
 ---
 
-## Modelos Whisper Disponiveis
+## Available Whisper Models
 
-| Modelo    | Tamanho | Velocidade   | Precisao | Recomendacao           |
-|-----------|---------|--------------|----------|------------------------|
-| tiny      | ~75MB   | Muito rapido | Baixa    | Testes rapidos          |
-| base      | ~140MB  | Rapido       | Razoavel | Uso casual em CPU       |
-| small     | ~460MB  | Equilibrado  | Boa      | **Recomendado (CPU)**   |
-| medium    | ~1.5GB  | Moderado     | Alta     | **Recomendado (GPU)**   |
-| large-v3  | ~3GB    | Lento        | Maxima   | GPU dedicada com CUDA   |
+| Model     | Size    | Speed        | Accuracy | Recommendation          |
+|-----------|---------|--------------|----------|-------------------------|
+| tiny      | ~75MB   | Very fast    | Low      | Quick tests             |
+| base      | ~140MB  | Fast         | Fair     | Casual CPU use          |
+| small     | ~460MB  | Balanced     | Good     | **Recommended (CPU)**   |
+| medium    | ~1.5GB  | Moderate     | High     | **Recommended (GPU)**   |
+| large-v3  | ~3GB    | Slow         | Highest  | Dedicated CUDA GPU      |
 
-Troque o modelo em **Configuracoes** no painel ou na bandeja do sistema.
+You can switch models anytime in **Settings**.
 
 ---
 
-## Estrutura do Projeto
+## Project Structure
 
 ```
 voicetyper/
-├── main.py                    # Ponto de entrada e orquestrador
-├── requirements.txt           # Dependencias Python
+├── main.py                    # Entry point and orchestrator
+├── requirements.txt           # Python dependencies
+├── build_exe.py               # PyInstaller build script
 ├── modules/
-│   ├── audio_capture.py       # Captura de audio via sounddevice
-│   ├── whisper_engine.py      # Motor Whisper (download, carga, transcricao)
-│   ├── text_injector.py       # Injeta texto no campo ativo via clipboard
-│   ├── hotkey_manager.py      # Atalhos globais de teclado
-│   ├── control_panel.py       # Dashboard visual (Tkinter)
-│   ├── settings_panel.py      # Painel de configuracoes
-│   ├── onboarding.py          # Assistente de primeiro uso
-│   ├── tray_icon.py           # Icone na bandeja do sistema (pystray)
-│   └── notification.py        # Notificacoes toast nativas do Windows
+│   ├── audio_capture.py       # Audio capture via sounddevice
+│   ├── whisper_engine.py      # Whisper engine (download, load, transcribe)
+│   ├── text_injector.py       # Text injection into active field via clipboard
+│   ├── hotkey_manager.py      # Global keyboard shortcuts
+│   ├── control_panel.py       # Visual dashboard (Tkinter)
+│   ├── settings_panel.py      # Settings panel
+│   ├── onboarding.py          # First-run setup wizard
+│   ├── tray_icon.py           # System tray icon (pystray)
+│   └── notification.py        # Native Windows toast notifications
 └── README.md
 ```
 
-## Configuracao
+## Configuration
 
-As configuracoes ficam em `~/.voicetyper/config.json` e incluem:
+Settings are stored in `~/.voicetyper/config.json`:
 
-- **Idioma**: `pt` (portugues) ou `en` (ingles)
-- **Modelo Whisper**: tiny, base, small, medium, large-v3
-- **Atalhos de teclado**: personalizaveis
-- **Limiar de silencio**: sensibilidade da deteccao de pausa (RMS)
-- **Duracao do silencio**: tempo de pausa para auto-stop
-- **Iniciar com Windows**: registro automatico no startup
+- **Language**: `pt` (Portuguese) or `en` (English)
+- **Whisper Model**: tiny, base, small, medium, large-v3
+- **Keyboard Shortcuts**: fully customizable
+- **Silence Threshold**: pause detection sensitivity (RMS)
+- **Silence Duration**: how long to wait before auto-stop
+- **Start with Windows**: automatic startup registration
 
-Os modelos Whisper sao armazenados em `~/.voicetyper/models/` e os logs em `~/.voicetyper/logs/`.
+Whisper models are cached in `~/.voicetyper/models/` and logs are written to `~/.voicetyper/logs/`.
 
 ---
 
-## Notas Tecnicas
+## Technical Notes
 
-- Compativel com **Python 3.14** (thread-safety do Tkinter via queue polling)
-- Deteccao inteligente de CUDA: usa GPU automaticamente quando disponivel, senao usa CPU/int8
-- Tratamento global de excecoes com log persistente e notificacao toast
-- Arquitetura modular com responsabilidade unica por modulo
+- Compatible with **Python 3.14** (thread-safe Tkinter via queue polling pattern)
+- Smart CUDA detection: automatically uses GPU when available, falls back to CPU/int8
+- Global exception handling with persistent logging and native toast notifications
+- Modular architecture with single-responsibility design per module
 
-## Licenca
+## License
 
 MIT License
