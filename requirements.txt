@@ -1,0 +1,10 @@
+faster-whisper==1.2.1
+ctranslate2==4.7.2
+huggingface_hub>=1.16.0
+sounddevice==0.5.5
+keyboard==0.13.5
+pystray==0.19.5
+pillow>=12.0.0
+pyperclip==1.11.0
+PyAutoGUI==0.9.54
+tqdm>=4.60.0

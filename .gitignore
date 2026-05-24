@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.spec
+
+# Virtual environment
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Config local (contains user history)
+config.json
+
+# Logs
+*.log
+
+# Temp files
+*.wav
+*.tmp
+
+# OS
+Thumbs.db
+.DS_Store
+
+# PyInstaller
+*.exe
